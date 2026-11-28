@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}فیلم‌ها{% endblock %}
+{% block content %}
+<div class="section-title page-heading"><div><span class="section-kicker">انتخاب فیلم</span><h1>فیلم‌های در حال نمایش</h1><p class="muted">از میان شش فیلم منتخب، فیلم دلخواهت رو پیدا کن.</p></div></div>
+<form class="search" action="{{ url_for('movies') }}" method="get"><label class="sr-only" for="movie-search">جست‌وجوی فیلم</label><input id="movie-search" type="search" name="q" value="{{ search }}" placeholder="جست‌وجوی نام فیلم یا ژانر..."><button class="btn" type="submit"><img class="icon" src="{{ url_for('static',filename='icons/search.svg') }}" alt=""> جست‌وجو</button></form>
+{% include '_movie_cards.html' %}
+{% endblock %}

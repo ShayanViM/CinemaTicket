@@ -1,0 +1,20 @@
+<div class="grid">
+{% for movie in movies %}
+  <article class="movie-card">
+    <a class="poster-frame" href="{{ url_for('movie_detail', movie_id=movie.id) }}" aria-label="مشاهده فیلم {{ movie.title }}">
+      <img class="poster-image" src="{{ movie.poster_url }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/' ~ movie.poster_key ~ '.svg') }}'" alt="پوستر {{ movie.title }}" loading="lazy">
+      <span class="poster-shade"></span>
+      <span class="movie-year">{{ movie.release_year | latin_digits }}</span>
+    </a>
+    <div class="card-content">
+      <span class="chip">{{ movie.genre.split('،')[0] }}</span>
+      <h3><a href="{{ url_for('movie_detail', movie_id=movie.id) }}">{{ movie.title }}</a></h3>
+      <p class="original-title" dir="ltr">{{ movie.english_title }}</p>
+      <div class="movie-meta"><img src="{{ url_for('static', filename='icons/clock.svg') }}" alt="" class="icon"><span><span class="latin-number">{{ movie.duration | latin_digits }}</span> دقیقه</span></div>
+      <a class="btn card-btn" href="{{ url_for('movie_detail', movie_id=movie.id) }}">مشاهده سانس‌ها <img src="{{ url_for('static', filename='icons/arrow.svg') }}" alt="" class="icon flip-arrow"></a>
+    </div>
+  </article>
+{% else %}
+  <div class="empty"><p class="muted">فیلمی پیدا نشد.</p></div>
+{% endfor %}
+</div>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0f">
+  <title>{% block title %}CinemaTicket{% endblock %} | سینماتیکت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="container navwrap">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark"><img src="{{ url_for('static', filename='icons/logo.svg') }}" alt="" class="icon"></span><span>سینما<span class="brand-accent">تیکت</span><small>CINEMA TICKET</small></span></a>
+    <nav class="navigation" aria-label="منوی اصلی">
+      <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active"{% endif %}>خانه</a>
+      <a href="{{ url_for('movies') }}" {% if request.endpoint in ['movies', 'movie_detail'] %}class="active"{% endif %}>فیلم‌ها</a>
+      {% if current_username %}
+        <a href="{{ url_for('my_bookings') }}">رزروهای من</a>
+        <span class="user"><img class="icon" src="{{ url_for('static', filename='icons/user.svg') }}" alt="">{{ current_username }}</span>
+        <form class="inline" action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="nav-btn">خروج</button></form>
+      {% else %}
+        <a href="{{ url_for('login') }}">ورود</a>
+        <a class="nav-btn" href="{{ url_for('register') }}">ثبت‌نام</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="container page">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="alert {{ category }}" role="status">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><div class="container footer-inner"><span>© CinemaTicket · پروژه آموزشی مهندسی اینترنت</span><span>رزروها آزمایشی هستند و پرداخت واقعی انجام نمی‌شود.</span></div></footer>
+</body>
+</html>

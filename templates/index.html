@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}خانه{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-backdrop" {% if featured %}style="background-image:linear-gradient(270deg,#0b0b0e 8%,rgba(11,11,14,.95) 35%,rgba(11,11,14,.32) 100%),url('{{ url_for('static',filename='images/odyssey.svg') }}')"{% endif %}></div>
+  <div class="hero-content">
+    <span class="eyebrow"><img src="{{ url_for('static', filename='icons/stars.svg') }}" class="icon" alt=""> تجربه‌ای متفاوت از سینما</span>
+    <h1>جادوی سینما،<br><em>از همین‌جا شروع می‌شه.</em></h1>
+    <p>فیلم محبوبت رو پیدا کن، سانس دلخواهت رو انتخاب کن و تنها با چند کلیک بلیتت رو رزرو کن.</p>
+    <div class="hero-actions"><a class="btn btn-large" href="{{ url_for('movies') }}">مشاهده فیلم‌ها <img src="{{ url_for('static', filename='icons/arrow.svg') }}" alt="" class="icon flip-arrow"></a><span class="hero-hint"><img src="{{ url_for('static',filename='icons/ticket.svg') }}" alt="" class="icon"> رزرو سریع و ساده</span></div>
+  </div>
+  {% if featured %}
+  <a class="hero-feature" href="{{ url_for('movie_detail',movie_id=featured.id) }}">
+    <span class="feature-label">فیلم ویژه</span>
+    <strong>{{ featured.title }}</strong>
+    <small dir="ltr">{{ featured.english_title }}</small>
+  </a>
+  {% endif %}
+</section>
+<div class="section-title"><div><span class="section-kicker">اکنون در سینماتیکت</span><h2>فیلم‌های منتخب <span class="title-count">06</span></h2><p class="muted">شش فیلم جذاب برای یک تجربه سینمایی متفاوت</p></div><a href="{{ url_for('movies') }}">همه فیلم‌ها <img src="{{ url_for('static',filename='icons/arrow.svg') }}" class="icon flip-arrow" alt=""></a></div>
+{% include '_movie_cards.html' %}
+<section class="bottom-promo"><div><img class="icon" src="{{ url_for('static',filename='icons/ticket.svg') }}" alt=""><strong>بلیتت رو راحت رزرو کن</strong><p>یک فیلم انتخاب کن، سانس رو ببین و رزروت رو ثبت کن.</p></div><a class="btn" href="{{ url_for('movies') }}">شروع رزرو</a></section>
+{% endblock %}

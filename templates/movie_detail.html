@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% block title %}{{ movie.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('movies') }}"><img src="{{ url_for('static',filename='icons/arrow.svg') }}" class="icon" alt=""> بازگشت به فیلم‌ها</a>
+<section class="detail-head">
+  <div class="detail-poster"><img class="poster-image" src="{{ movie.poster_url }}" onerror="this.onerror=null;this.src='{{ url_for('static',filename='images/' ~ movie.poster_key ~ '.svg') }}'" alt="پوستر {{ movie.title }}"></div>
+  <div class="detail-copy"><span class="chip">{{ movie.genre }}</span><h1>{{ movie.title }}</h1><p class="original-title" dir="ltr">{{ movie.english_title }} · <span class="latin-number">{{ movie.release_year | latin_digits }}</span></p>
+    <p class="detail-description">{{ movie.description }}</p>
+    <div class="fact-list"><div><span>مدت زمان</span><strong><span class="latin-number">{{ movie.duration | latin_digits }}</span> دقیقه</strong></div><div><span>کارگردان</span><strong>{{ movie.director }}</strong></div><div><span>بازیگران</span><strong>{{ movie.cast_names }}</strong></div><div><span>رده‌بندی سنی</span><strong dir="ltr">{{ movie.age_rating }}</strong></div></div>
+  </div>
+</section>
+<div class="section-title"><div><span class="section-kicker">انتخاب زمان نمایش</span><h2>سانس‌های موجود</h2></div></div>
+<div class="shows">
+{% for show in shows %}
+  <article class="show"><div class="show-info"><strong>{{ show.cinema_name }}</strong><p class="muted"><img class="icon" src="{{ url_for('static', filename='icons/calendar.svg') }}" alt=""> <span class="latin-number">{{ show.show_date | latin_digits }}</span> <img class="icon" src="{{ url_for('static', filename='icons/clock.svg') }}" alt=""> <span dir="ltr">{{ show.show_time | latin_digits }}</span></p><p class="muted">ظرفیت باقی‌مانده: <span class="latin-number">{{ show.available_seats | latin_digits }}</span> نفر</p></div>
+    <div class="show-book"><div class="price"><span class="latin-number">{{ show.price | money | latin_digits }}</span> <small>تومان</small></div>
+      {% if show.available_seats > 0 %}
+      <form method="post" action="{{ url_for('book', showtime_id=show.id) }}" class="book-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="qty-{{ show.id }}">تعداد بلیت</label><input id="qty-{{ show.id }}" type="number" name="quantity" min="1" max="{{ [show.available_seats, 10] | min }}" value="1" required><button type="submit" class="btn">رزرو بلیت</button></form>
+      {% else %}<span class="soldout">تکمیل ظرفیت</span>{% endif %}
+    </div>
+  </article>
+{% else %}<div class="empty">سانسی برای این فیلم موجود نیست.</div>{% endfor %}
+</div>
+<p class="note">این سایت یک پروژه آموزشی است و پرداخت بانکی واقعی انجام نمی‌شود.</p>
+{% endblock %}

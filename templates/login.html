@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}ورود{% endblock %}
+{% block content %}<section class="auth-card"><h1>ورود به حساب</h1><p class="muted">به سینماتیکت خوش آمدی!</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>نام کاربری<input name="username" required autocomplete="username"></label>
+<label>رمز عبور<input type="password" name="password" required autocomplete="current-password"></label>
+<button class="btn full" type="submit">ورود</button></form>
+<p class="muted small">حساب نداری؟ <a href="{{ url_for('register') }}">ثبت‌نام کن</a></p></section>{% endblock %}

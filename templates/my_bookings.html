@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}رزروهای من{% endblock %}
+{% block content %}<div class="section-title"><h1>رزروهای من</h1><a href="{{ url_for('movies') }}">رزرو جدید ←</a></div>
+{% if bookings %}<div class="shows">
+{% for booking in bookings %}
+<article class="show"><div><span class="chip">{{ booking.status }}</span><h3>{{ booking.movie_title }}</h3><span class="english-title" lang="en">{{ booking.english_title }}</span>
+<p class="muted">{{ booking.cinema_name }} • <span class="latin-number">{{ booking.show_date | latin_digits }}</span> • <span class="latin-number">{{ booking.show_time | latin_digits }}</span></p>
+<p>کد رزرو: <strong class="code">{{ booking.booking_code }}</strong></p></div>
+<div><p>تعداد: <span class="latin-number">{{ booking.quantity | latin_digits }}</span></p><div class="price"><span class="latin-number">{{ booking.total_price | money | latin_digits }}</span> تومان</div></div></article>
+{% endfor %}</div>{% else %}<div class="empty"><p>هنوز هیچ بلیتی رزرو نکردی.</p><a class="btn" href="{{ url_for('movies') }}">مشاهده فیلم‌ها</a></div>{% endif %}
+{% endblock %}

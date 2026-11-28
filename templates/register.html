@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}ثبت‌نام{% endblock %}
+{% block content %}<section class="auth-card"><h1>ایجاد حساب کاربری</h1><p class="muted">برای رزرو بلیت یک حساب ساده بساز.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>نام کاربری<input name="username" minlength="3" maxlength="40" required autocomplete="username" value="{{ request.form.get('username','') }}"></label>
+<label>ایمیل<input type="email" name="email" required autocomplete="email" value="{{ request.form.get('email','') }}"></label>
+<label>رمز عبور (حداقل 8 کاراکتر)<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+<label>تکرار رمز عبور<input type="password" name="confirm" minlength="8" required autocomplete="new-password"></label>
+<button class="btn full" type="submit">ثبت‌نام</button></form>
+<p class="muted small">حساب داری؟ <a href="{{ url_for('login') }}">وارد شو</a></p></section>{% endblock %}
